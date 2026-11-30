@@ -109,6 +109,7 @@ def test_parse_boundary_reviews_parses_json_strings(mock_client):
                 "legislation_title": "Test Legislation",
                 "organisation_name": "Test Council",
                 "organisation_official_name": "Test Council Official Name",
+                "organisation_official_identifier": "TEST",
                 "organisation_gss": "E09000001",
             },
             "changes": [
@@ -141,6 +142,7 @@ def test_parse_boundary_reviews_parses_json_strings(mock_client):
             legislation_title="Test Legislation",
             organisation_name="Test Council",
             organisation_official_name="Test Council Official Name",
+            organisation_official_identifier="TEST",
             organisation_gss="E09000001",
             boundary_changes=[
                 BoundaryChangeModel(

@@ -205,6 +205,7 @@
       "legislation_title": "The Test Boundary Order 2025",
       "organisation_name": "Test Council",
       "organisation_official_name": "Test Council Official",
+      "organisation_official_identifier": "TEST",
       "organisation_gss": "E09000033",
       "boundary_changes": [
         {
