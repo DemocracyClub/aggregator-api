@@ -48,6 +48,7 @@ class BoundaryReviewModel(BaseDictDataclass):
     legislation_title: str
     organisation_name: str
     organisation_official_name: str
+    organisation_official_identifier: str
     organisation_gss: str
     boundary_changes: List[BoundaryChangeModel]
 
@@ -68,6 +69,9 @@ class BoundaryReviewModel(BaseDictDataclass):
             ],
             organisation_official_name=data["boundary_review_details"][
                 "organisation_official_name"
+            ],
+            organisation_official_identifier=data["boundary_review_details"][
+                "organisation_official_identifier"
             ],
             organisation_gss=data["boundary_review_details"][
                 "organisation_gss"
