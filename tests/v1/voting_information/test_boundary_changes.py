@@ -6,6 +6,7 @@ from boundary_changes.client import BoundaryReviewsApiClient
 from boundary_changes.models import (
     BoundaryChangeModel,
     BoundaryReviewModel,
+    ReviewingAuthorityModel,
 )
 from starlette.datastructures import Headers
 from starlette.requests import Request
@@ -109,6 +110,8 @@ def test_parse_boundary_reviews_parses_json_strings(mock_client):
                 "legislation_title": "Test Legislation",
                 "organisation_name": "Test Council",
                 "organisation_official_name": "Test Council Official Name",
+                "review_body_short_name": "TEST",
+                "review_body_full_name": "Test Commission",
                 "organisation_gss": "E09000001",
             },
             "changes": [
@@ -141,6 +144,10 @@ def test_parse_boundary_reviews_parses_json_strings(mock_client):
             legislation_title="Test Legislation",
             organisation_name="Test Council",
             organisation_official_name="Test Council Official Name",
+            reviewing_authority=ReviewingAuthorityModel(
+                short_name="TEST",
+                full_name="Test Commission",
+            ),
             organisation_gss="E09000001",
             boundary_changes=[
                 BoundaryChangeModel(

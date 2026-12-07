@@ -40,6 +40,21 @@ class BoundaryChangeModel(BaseDictDataclass):
 
 
 @dataclass(eq=True, unsafe_hash=True)
+class ReviewingAuthorityModel(BaseDictDataclass):
+    short_name: str
+    full_name: str
+
+    @classmethod
+    def from_dict(cls, data: dict):
+        return cls(
+            short_name=data["boundary_review_details"][
+                "review_body_short_name"
+            ],
+            full_name=data["boundary_review_details"]["review_body_full_name"],
+        )
+
+
+@dataclass(eq=True, unsafe_hash=True)
 class BoundaryReviewModel(BaseDictDataclass):
     id: str
     dc_stage: str
@@ -48,6 +63,7 @@ class BoundaryReviewModel(BaseDictDataclass):
     legislation_title: str
     organisation_name: str
     organisation_official_name: str
+    reviewing_authority: ReviewingAuthorityModel
     organisation_gss: str
     boundary_changes: List[BoundaryChangeModel]
 
@@ -69,6 +85,7 @@ class BoundaryReviewModel(BaseDictDataclass):
             organisation_official_name=data["boundary_review_details"][
                 "organisation_official_name"
             ],
+            reviewing_authority=ReviewingAuthorityModel.from_dict(data),
             organisation_gss=data["boundary_review_details"][
                 "organisation_gss"
             ],
